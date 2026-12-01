@@ -1,0 +1,45 @@
+=== npm run test ===
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 /home/claude/p13/work
+
+
+ Test Files  4 passed (4)
+      Tests  57 passed (57)
+   Start at  17:07:37
+   Duration  1.04s (transform 60%, import 19%, tests 14%, worker 7%)
+
+    Isolate  4 workers spawned · ~166ms startup each (spawn + environment, per file)
+             at least ~499ms faster with isolate: false — reuses workers across files instead of one per file
+
+exit=0
+=== npm run lint ===
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+exit=0
+=== npm run typecheck ===
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+exit=0
+=== npm run build ===
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 1569 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.97 kB │ gzip:  0.48 kB
+dist/assets/index-D_18ROyC.css   13.67 kB │ gzip:  3.39 kB
+dist/assets/index-CLDm0Wlx.js   157.34 kB │ gzip: 50.96 kB
+✓ built in 2.67s
+exit=0
