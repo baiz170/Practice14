@@ -46,7 +46,7 @@ describe("Practice 12 — eight shared test cases (code-based)", () => {
     expect(checkAvailability({ start: 720, end: 841 }, false, schedule)).toEqual({
       available: false,
       reason:
-        "Requested duration is 121 minutes, which exceeds the 120-minute maximum.",
+        "Requested duration is 121 minutes, which exceeds the 120-minute maximum. Please shorten your time slot to 120 minutes or less.",
     });
   });
 
