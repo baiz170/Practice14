@@ -84,7 +84,7 @@ export function checkAvailability(
   if (duration > MAX_DURATION) {
     return {
       available: false,
-      reason: `Requested duration is ${duration} minutes, which exceeds the ${MAX_DURATION}-minute maximum.`,
+      reason: `Requested duration is ${duration} minutes, which exceeds the ${MAX_DURATION}-minute maximum. Please shorten your time slot to ${MAX_DURATION} minutes or less.`,
     };
   }
 
