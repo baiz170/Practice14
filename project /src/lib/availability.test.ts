@@ -56,6 +56,29 @@ describe("checkAvailability", () => {
     });
   });
 
+  it("reports the requested duration and how to correct a 150-minute request", () => {
+    expect(checkAvailability({ start: 720, end: 870 }, false, schedule)).toEqual({
+      available: false,
+      reason:
+        "Requested duration is 150 minutes, which exceeds the 120-minute maximum. Please shorten your time slot to 120 minutes or less.",
+    });
+  });
+
+  it("keeps 121-minute feedback consistent after a valid 120-minute check", () => {
+    const overLimit = { start: 720, end: 841 };
+    const expected = {
+      available: false,
+      reason:
+        "Requested duration is 121 minutes, which exceeds the 120-minute maximum. Please shorten your time slot to 120 minutes or less.",
+    };
+
+    expect(checkAvailability(overLimit, false, schedule)).toEqual(expected);
+    expect(checkAvailability({ start: 720, end: 840 }, false, schedule)).toEqual({
+      available: true,
+    });
+    expect(checkAvailability(overLimit, false, schedule)).toEqual(expected);
+  });
+
   it("rejects a blocked room (AC4)", () => {
     expect(checkAvailability({ start: 720, end: 780 }, true, schedule)).toEqual({
       available: false,
