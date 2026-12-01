@@ -1,0 +1,135 @@
+QA phase: verification
+Started (UTC): 2026-12-01T17:25:00.927285+00:00
+The Git revision below is from the checkout. npm runs in the QA copy.
+
+$ git rev-parse HEAD
+6802e1049b70d7bbd2173cc1064ff9a255cff1d9
+
+[exit code: 0]
+
+$ npm run test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 <qa-runtime>/project
+
+
+ Test Files  4 passed (4)
+      Tests  60 passed (60)
+   Start at  22:25:01
+   Duration  190ms (import 38%, tests 22%, worker 20%, transform 18%, environment 1%)
+
+
+[exit code: 0]
+
+$ npm run lint
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+
+[exit code: 0]
+
+$ npm run typecheck
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+
+[exit code: 0]
+
+$ npm run build
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 1569 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.97 kB │ gzip:  0.47 kB
+dist/assets/index-D_18ROyC.css   13.67 kB │ gzip:  3.39 kB
+dist/assets/index-DUfmpEgg.js   157.39 kB │ gzip: 50.98 kB
+✓ built in 807ms
+
+[exit code: 0]
+
+$ npm run test -- --reporter=verbose
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run --reporter=verbose
+
+
+ RUN  v5.1.0 <qa-runtime>/project
+
+ ✓ src/lib/practice12.test.ts > Practice 12 — eight shared test cases (code-based) > T1: valid future slot, 60 min, no overlap → Available 1ms
+ ✓ src/lib/practice12.test.ts > Practice 12 — eight shared test cases (code-based) > T2: requested slot overlaps existing booking → Unavailable 0ms
+ ✓ src/lib/practice12.test.ts > Practice 12 — eight shared test cases (code-based) > T3: room is blocked → Unavailable 0ms
+ ✓ src/lib/practice12.test.ts > Practice 12 — eight shared test cases (code-based) > T4: duration is 0 → validation error 0ms
+ ✓ src/lib/practice12.test.ts > Practice 12 — eight shared test cases (code-based) > T5: duration is 121 minutes → validation error 0ms
+ ✓ src/lib/practice12.test.ts > Practice 12 — eight shared test cases (code-based) > T6: start time in the past → validation error 0ms
+ ✓ src/lib/practice12.test.ts > Practice 12 — eight shared test cases (code-based) > T7: adjacent slot starting when a booking ends → Available 0ms
+ ✓ src/lib/practice12.test.ts > Practice 12 — eight shared test cases (code-based) > T8: existing booking data remains unchanged after checking availability 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > rejects a start time equal to the end time (AC1) 1ms
+ ✓ src/lib/availability.test.ts > checkAvailability > rejects a start time later than the end time (AC1) 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > rejects a start time equal to the current time (AC2) 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > rejects a start time before the current time (AC2) 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > accepts a duration of exactly 120 minutes (AC3) 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > rejects a duration of 121 minutes (AC3) 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > reports the requested duration and how to correct a 150-minute request 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > keeps 121-minute feedback consistent after a valid 120-minute check 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > rejects a blocked room (AC4) 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > rejects an interval overlapping an existing booking (AC5) 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > allows an interval ending exactly when a booking starts (AC5) 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > allows an interval starting exactly when a booking ends (AC5) 0ms
+ ✓ src/lib/availability.test.ts > checkAvailability > does not mutate booking fixtures (AC6) 0ms
+ ✓ src/lib/explain.integration.test.ts > explains the actual 121-minute rejection and how to shorten the slot 2ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 8 required end-to-end cases > case 1: available slot produces a positive explanation 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 8 required end-to-end cases > case 2: overlap with existing booking explains the conflict 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 8 required end-to-end cases > case 3: blocked room explains the room is unavailable 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 8 required end-to-end cases > case 4: invalid time format (empty string) explains format requirement 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 8 required end-to-end cases > case 5: past start time explains it has already passed 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 8 required end-to-end cases > case 6: malformed input (null fields) is rejected by the validator 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 8 required end-to-end cases > case 7: overly long reason string still yields a valid explanation 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 8 required end-to-end cases > case 8: simulated adapter failure returns a safe error, never throws 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 3 prompt comparison > prompt A (current adapter) — available: clear, <=2 sentences, factual 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 3 prompt comparison > prompt A (current adapter) — overlap: clear, <=2 sentences, factual 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 3 prompt comparison > prompt A (current adapter) — duration limit: clear, <=2 sentences, factual 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 3 prompt comparison > prompt B (student-friendly) and prompt C (terse) match factual accuracy of prompt A for the overlap case 0ms
+ ✓ src/lib/explain.integration.test.ts > explainAvailability — 3 prompt comparison > all three prompts remain consistent: never claim available when result is unavailable 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > explains an available result in at most 2 sentences 1ms
+ ✓ src/lib/explain.test.ts > explainAvailability > explains a start-after-end rejection (AC1) 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > explains a past-start-time rejection (AC2) 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > explains a duration-limit rejection (AC3) 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > explains a blocked-room rejection (AC4) 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > explains an overlap rejection (AC5) 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > explains a malformed-input rejection 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > explains an out-of-range rejection 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > explains a non-integer rejection 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > falls back to a generic explanation for unknown reasons 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > uses the provided room name in the explanation 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > falls back to a default room name when none is provided 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > falls back to a default room name when an empty string is provided 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > rejects null input 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > rejects undefined input 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > rejects a plain string input 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > rejects an object with available=false but no reason 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > rejects an object with a non-boolean available field 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > produces at most 2 sentences for every rejection category 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > regression F1: stale explanation — same result always yields identical text 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > regression F1: different results produce different explanations 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > regression F2: toggling — re-invoking with explanation already shown should be a no-op in pure logic 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > regression R1: rejects an adapter output exceeding the length cap 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > regression R1: accepts an adapter output within the length cap 0ms
+ ✓ src/lib/explain.test.ts > explainAvailability > regression R5: generic fallback for an unknown reason is accurate and non-misleading 0ms
+
+ Test Files  4 passed (4)
+      Tests  60 passed (60)
+   Start at  22:25:04
+   Duration  124ms (import 44%, worker 19%, tests 19%, transform 17%)
+
+
+[exit code: 0]
