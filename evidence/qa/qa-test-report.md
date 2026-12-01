@@ -7,8 +7,8 @@ KBTU Software Engineering team practice · 1 December 2026 (Almaty time)
 ## Revisions and tracking
 
 - `main` baseline and PR #2 merge commit `4e49718338047afb44bb7b471ff736bbea32fdae`.
-- Tested revision `6802e1049b70d7bbd2173cc1064ff9a255cff1d9` on `test/duration-regression`. The follow-up evidence commit records the checks made against this test revision.
-- The QA work is tracked in [Issue #3](https://github.com/baiz170/Practice14/issues/3), assigned to `ibra-0`.
+- Tested revision `6802e1049b70d7bbd2173cc1064ff9a255cff1d9` on `test/duration-regression`. This evidence records the checks made against that revision.
+- The QA work is tracked in [Issue #3](https://github.com/baiz170/Practice14/issues/3), assigned to `ibra-0`, and proposed in [QA PR #4](https://github.com/baiz170/Practice14/pull/4).
 - The developer's feedback change was tracked in [Issue #1](https://github.com/baiz170/Practice14/issues/1) and merged in [PR #2](https://github.com/baiz170/Practice14/pull/2) before this independent QA review. The visible PR discussion contained no recorded reviews when inspected. This report validates the merged behavior after the fact.
 
 ## Commands and results
