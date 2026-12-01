@@ -1,0 +1,58 @@
+QA phase: baseline-assembled
+Started (UTC): 2026-12-01T17:20:11.560525+00:00
+The Git revision below is from the checkout. npm runs in the QA copy.
+
+$ git rev-parse HEAD
+4e49718338047afb44bb7b471ff736bbea32fdae
+
+[exit code: 0]
+
+$ npm run test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 <qa-runtime>/project
+
+
+ Test Files  4 passed (4)
+      Tests  57 passed (57)
+   Start at  22:20:12
+   Duration  215ms (transform 72%, import 14%, worker 8%, tests 6%)
+
+
+[exit code: 0]
+
+$ npm run lint
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+
+[exit code: 0]
+
+$ npm run typecheck
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+
+[exit code: 0]
+
+$ npm run build
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+transforming...
+✓ 1569 modules transformed.
+rendering chunks...
+computing gzip size...
+dist/index.html                   0.97 kB │ gzip:  0.47 kB
+dist/assets/index-D_18ROyC.css   13.67 kB │ gzip:  3.39 kB
+dist/assets/index-DUfmpEgg.js   157.39 kB │ gzip: 50.98 kB
+✓ built in 791ms
+
+[exit code: 0]

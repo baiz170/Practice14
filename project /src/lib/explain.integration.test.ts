@@ -27,6 +27,16 @@ function run(req: { start: number; end: number }, blocked = false): Availability
   return checkAvailability(req, blocked, schedule);
 }
 
+it("explains the actual 121-minute rejection and how to shorten the slot", () => {
+  const result = run({ start: 720, end: 841 });
+  expect(result.available).toBe(false);
+
+  expect(explainAvailability(result, { roomName: ROOM_NAME })).toMatchObject({
+    ok: true,
+    text: expect.stringMatching(/2-hour limit.*shorten.*120 minutes/i),
+  });
+});
+
 describe("explainAvailability — 8 required end-to-end cases", () => {
   it("case 1: available slot produces a positive explanation", () => {
     const result = run({ start: 720, end: 780 });

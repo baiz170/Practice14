@@ -1,0 +1,38 @@
+$ git -C <checkout> rev-parse HEAD
+6802e1049b70d7bbd2173cc1064ff9a255cff1d9
+
+$ node run-duration-ui.mjs
+$ npm run preview -- --host 127.0.0.1 --port 4173 --strictPort
+
+> vite-react-typescript-starter@0.0.0 preview
+> vite preview --host 127.0.0.1 --port 4173 --strictPort
+
+  ➜  Local:   http://127.0.0.1:4173/
+
+$ node verify-duration-ui.mjs
+Playwright 1.57.0 / Chrome 158.0.8127.88 / http://127.0.0.1:4173
+External asset requests are blocked.
+Submitted 12:00–14:00, blocked=false
+PASS 120 minutes: Available
+Captured screenshots/120-minute-valid.png
+Submitted 12:00–14:01, blocked=false
+PASS 121 minutes: Unavailable
+PASS Duration feedback: Requested duration is 121 minutes, which exceeds the 120-minute maximum. Please shorten your time slot to 120 minutes or less.
+Captured screenshots/121-minute-invalid.png
+PASS Optional explanation: Your requested slot is longer than the 2-hour limit. Shorten the end time so the total stays within 120 minutes.
+Captured screenshots/duration-feedback.png
+Submitted 12:00–14:00, blocked=false
+Submitted 12:00–14:01, blocked=false
+PASS Repeated 121-minute feedback after valid request: Requested duration is 121 minutes, which exceeds the 120-minute maximum. Please shorten your time slot to 120 minutes or less.
+Submitted 11:00–12:00, blocked=false
+PASS Adjacent interval: Available
+Captured screenshots/adjacent-interval.png
+Submitted 12:00–13:00, blocked=true
+PASS Blocked room: Room B-204 is currently blocked and cannot be reserved.
+Captured screenshots/blocked-room.png
+PASS No uncaught page exceptions.
+
+[Playwright exit code: 0]
+[Preview termination: SIGTERM]
+
+[exit code: 0]

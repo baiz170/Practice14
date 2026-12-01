@@ -1,0 +1,93 @@
+QA phase: baseline-as-checked-out
+Started (UTC): 2026-12-01T17:19:23.414437+00:00
+The Git revision below is from the checkout. npm runs in the QA copy.
+
+$ git rev-parse HEAD
+4e49718338047afb44bb7b471ff736bbea32fdae
+
+[exit code: 0]
+
+$ git --version
+git version 2.39.5 (Apple Git-154)
+
+[exit code: 0]
+
+$ sw_vers -productVersion
+15.7.3
+
+[exit code: 0]
+
+$ uname -m
+arm64
+
+[exit code: 0]
+
+$ node --version
+v26.13.0
+
+[exit code: 0]
+
+$ npm --version
+11.20.0
+
+[exit code: 0]
+
+$ node -e 'for (const name of ["vitest", "eslint", "typescript", "vite"]) console.log(name, require("./node_modules/" + name + "/package.json").version);'
+vitest 5.1.0
+eslint 9.12.0
+typescript 5.6.3
+vite 7.3.7
+
+[exit code: 0]
+
+$ npm run test
+
+> vite-react-typescript-starter@0.0.0 test
+> vitest run
+
+
+ RUN  v5.1.0 <qa-runtime>/project
+
+No test files found, exiting with code 1
+
+include: **/*.{test,spec}.?(c|m)[jt]s?(x)
+exclude:  **/node_modules/**, **/.git/**
+
+
+[exit code: 1]
+
+$ npm run lint
+
+> vite-react-typescript-starter@0.0.0 lint
+> eslint .
+
+
+[exit code: 0]
+
+$ npm run typecheck
+
+> vite-react-typescript-starter@0.0.0 typecheck
+> tsc --noEmit -p tsconfig.app.json
+
+error TS18003: No inputs were found in config file '<qa-runtime>/project/tsconfig.app.json'. Specified 'include' paths were '["src"]' and 'exclude' paths were '[]'.
+
+[exit code: 2]
+
+$ npm run build
+
+> vite-react-typescript-starter@0.0.0 build
+> vite build
+
+vite v7.3.7 building client environment for production...
+✓ 0 modules transformed.
+✗ Build failed in 13ms
+error during build:
+[vite:build-html] Failed to resolve /src/main.tsx from <qa-runtime>/project/index.html
+file: <qa-runtime>/project/index.html
+    at file://<qa-runtime>/project/node_modules/vite/dist/node/chunks/config.js:24163:64
+    at async Promise.all (index 0)
+    at async Object.handler (file://<qa-runtime>/project/node_modules/vite/dist/node/chunks/config.js:24260:5)
+    at async transform (file://<qa-runtime>/project/node_modules/rollup/dist/es/shared/node-entry.js:22301:16)
+    at async ModuleLoader.addModuleSource (file://<qa-runtime>/project/node_modules/rollup/dist/es/shared/node-entry.js:22530:32)
+
+[exit code: 1]
